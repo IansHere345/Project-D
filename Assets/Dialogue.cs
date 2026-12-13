@@ -57,7 +57,7 @@ public class Dialogue : MonoBehaviour
         else
         {
             gameObject.SetActive(false);
-            SceneManager.LoadScene("LevelScene");
+            SceneManager.LoadScene("TransitionScene");
         }
     }
 }

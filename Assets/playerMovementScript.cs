@@ -50,10 +50,12 @@ public class playerMovementScript : MonoBehaviour
         bool isMoving = moveDirection != Vector3.zero;
         if (isMoving && !wasMoving)
         {
+            animator.ResetTrigger("idle");
             animator.SetTrigger("run");
         }
         else if (!isMoving && wasMoving)
         {
+            animator.ResetTrigger("run");
             animator.SetTrigger("idle");
         }
         wasMoving = isMoving;
