@@ -19,12 +19,12 @@ public class automaticTimerScript : MonoBehaviour
         if (timeLeft > 0)
         {
             timeLeft -= Time.deltaTime;
-            updateTimer(timeLeft);
+            updateTimer(timeLeft); // Timer progresses as timeLeft decreases
         }
         else
         {
             timeLeft = 0;
-            GameManager.Instance.NextLevel();
+            GameManager.Instance.NextLevel(); // Calls the NextLevel() function from the GameManager script once the time is up
         }
     }
     void updateTimer(float currentTime)

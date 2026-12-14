@@ -12,7 +12,7 @@ public class GameManager : MonoBehaviour
 
     private bool transitioning = false;
 
-    void Awake()
+    void Awake() // Ensures that the GameManager persists across scenes and updates the high score
     {
         if (Instance == null)
         {
@@ -26,7 +26,7 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    public void StartGame()
+    public void StartGame() // Starts the game, which resets score and lives, and loads the Cutscene
     {
         score = 1;
         lives = startingLives;
@@ -40,7 +40,7 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene("Cutscene");
     }
 
-    public void CompleteLevel()
+    public void CompleteLevel() // Completes the level, which increments the score, updates the high score if necessary, and loads the TransitionScene
     {
         if (transitioning)
             return;
@@ -58,12 +58,12 @@ public class GameManager : MonoBehaviour
         }
         SceneManager.LoadScene("TransitionScene");
     }
-    public void NextLevel()
+    public void NextLevel() // After CompleteLevel() is called, which circles back to the Level
     {
         transitioning = false;
         SceneManager.LoadScene("LevelScene");
     }
-    public void LoseLife()
+    public void LoseLife() // Reduces the player's lives by one
     {
         if (transitioning || lives <= 0)
             return;
@@ -76,7 +76,7 @@ public class GameManager : MonoBehaviour
             GameOver();
         }
     }
-    public void UpdateHighScore()
+    public void UpdateHighScore() // Updates the high score if the current score is higher
     {
     if (score > highScore)
         {
@@ -86,8 +86,16 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.Save();
         }
     }
+    public void ResetHighScore() // Resets the high score to zero
 
-    public void GameOver()
+    {
+        highScore = 0;
+
+        PlayerPrefs.SetInt("HighScore", 0);
+        PlayerPrefs.Save();
+    }
+
+    public void GameOver() //Loads the GameOverScene
     {
         if (transitioning)
             return;
@@ -104,7 +112,7 @@ public class GameManager : MonoBehaviour
         transitioning = false;
     }
 
-    public void MainMenu()
+    public void MainMenu() // Resets the score and transitioning state
     {
         score = 0;
         transitioning = false;

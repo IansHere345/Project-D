@@ -7,10 +7,21 @@ public class highScoreUI : MonoBehaviour
 
     void Start()
     {
+        RefreshHighScore();
+    }
+
+    public void RefreshHighScore()
+    {
         if (highScoreText == null)
             return;
 
         highScoreText.text = "High Score: " +
             PlayerPrefs.GetInt("HighScore", 0);
+    }
+
+    public void ResetHighScore()
+    {
+        GameManager.Instance.ResetHighScore();
+        RefreshHighScore();
     }
 }

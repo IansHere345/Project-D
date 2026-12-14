@@ -83,3 +83,6 @@ public class playerMovementScript : MonoBehaviour
         );
     }   
 }
+//Sources Used: https://www.youtube.com/watch?v=F7bdwOFofLk&list=PLkp23zg4CAMV8fcsUYX1EwihX7WXhFH6N&index=1
+        // https://www.youtube.com/watch?v=v6Kh748AwJU&list=PLkp23zg4CAMV8fcsUYX1EwihX7WXhFH6N&index=2
+        // https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/animator/settrigger

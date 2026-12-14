@@ -50,3 +50,4 @@ public class jumpScript : MonoBehaviour
     }
 }
 //Source Used: https://stackoverflow.com/questions/58377170/how-to-jump-in-unity-3d
+// https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/animator/settrigger

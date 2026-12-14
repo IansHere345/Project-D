@@ -191,7 +191,7 @@ public class levelVarientManager : MonoBehaviour
             lavaSphere1.SetActive(false);
             jumppad.SetActive(true);
         }
-        if (variation == 6)
+        if (variation == 6 || variation == 7)
         {
             platform1.SetActive(false);
             platform2.SetActive(false);
@@ -222,7 +222,7 @@ public class levelVarientManager : MonoBehaviour
             lavaSphere1.SetActive(false);
             jumppad.SetActive(true);
         }
-        if (variation == 7)
+        if (variation == 8 || variation == 9)
         {
             platform1.SetActive(false);
             platform2.SetActive(false);
@@ -253,7 +253,7 @@ public class levelVarientManager : MonoBehaviour
             lavaSphere1.SetActive(true);
             jumppad.SetActive(false);
         }
-        if (variation == 8)
+        if (variation == 10 || variation == 11)
         {
             platform1.SetActive(false);
             platform2.SetActive(false);
@@ -284,7 +284,7 @@ public class levelVarientManager : MonoBehaviour
             lavaSphere1.SetActive(true);
             jumppad.SetActive(false);
         }
-        if (variation >= 9)
+        if (variation >= 12)
         {
             platform1.SetActive(false);
             platform2.SetActive(false);
